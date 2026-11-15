@@ -33,6 +33,8 @@
       </div>
     </div>
 
+    <div data-search></div>
+
     <div class="hub-path" aria-label="How the lectures build on each other">
       <div class="hp-step"><b>Why it is hard</b><span>Undecidability, soundness, may and must</span></div>
       <div class="hp-arrow" aria-hidden="true">&rarr;</div>
@@ -120,7 +122,16 @@
   </div>
 
   <script src="assets/js/core.js"></script>
+  <script src="assets/js/search.js"></script>
   <script>
+    /* Search: runs in the browser. The index (assets/js/search-index.js, built by
+       tools/build-search-index.js) is loaded on first use of the search box. */
+    StudySearch.mount(document.querySelector("[data-search]"), {
+      placeholder: "Search all lectures, for example: galois connection, widening, halting problem",
+      load: function () {
+        return StudySearch.loadScripts(["assets/js/search-index.js"]).then(function () { return window.STUDY_SEARCH_INDEX; });
+      }
+    });
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) { b.addEventListener("click", PA.toggleTheme); });
     var COUNTS = {
       "introduction": [20, 9, 67],
