@@ -1,0 +1,120 @@
+/* Week 11, How to Write a Good Paper: funnel, CGIE colours, process diagram and writing tools
+   (loaded after style.css). */
+
+.hero .callout { margin-top: 18px; }
+
+/* Control rows for wide tools */
+.hw-ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+.hw-sub { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+
+/* Reader funnel */
+.funnel { display: grid; gap: 5px; margin: 6px 0 12px; }
+.funnel > div {
+  width: var(--w); min-width: 230px; margin: 0 auto;
+  display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  background: var(--tech-soft); border: 1px solid color-mix(in srgb, var(--tech) 30%, var(--line));
+  border-radius: 8px; padding: 6px 12px; font-size: 13.5px;
+}
+.funnel b { color: var(--ink); }
+.funnel span { color: var(--muted); font-size: 12.5px; text-align: right; }
+
+/* CGIE colours: underline plus a label, never colour alone */
+.cg { border-bottom: 2.5px solid; padding-bottom: 1px; }
+.cg-c { border-color: var(--tech); }
+.cg-g { border-color: var(--bad); }
+.cg-i { border-color: var(--accent); }
+.cg-e { border-color: var(--ok); }
+
+/* Process diagram */
+.hw-diagram { overflow-x: auto; }
+.hw-diagram svg { min-width: 560px; }
+.hw-box { fill: var(--card); stroke: var(--line-2); stroke-width: 1.5; }
+.hw-box.in { fill: var(--lab-bg); }
+.hw-box.mid { fill: var(--accent-soft); stroke: var(--accent); }
+.hw-box.out { fill: var(--ok-soft); stroke: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.hw-t { fill: var(--ink); font: 700 14px var(--font); }
+.hw-s { fill: var(--muted); font: 12px var(--font); }
+.hw-line { fill: none; stroke: var(--muted); stroke-width: 1.8; }
+.hw-head { fill: var(--muted); }
+.hw-cap { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
+
+/* Text output of the tools */
+.hw-out { font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.hw-out p { margin: 0; }
+.hw-empty { color: var(--muted); font-style: italic; }
+
+/* Skim test */
+.hw-par { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hw-par:first-child { border-top: 0; padding-top: 0; }
+.hw-par-n { font: 700 12px var(--mono); color: var(--muted); padding-top: 4px; }
+.hw-par.flag .hw-par-n { color: var(--warn); }
+.hw-rest { color: var(--muted); }
+.hw-more { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.hw-note { font-size: 12.5px; color: var(--warn); font-weight: 600; margin-top: 2px; }
+
+/* Flow checker */
+.hw-flow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.hw-flow:first-child { border-top: 0; padding-top: 0; }
+.hw-flow.gap { border-top: 2px solid var(--line-2); margin-top: 6px; padding-top: 10px; }
+.hw-badge { font: 700 11px var(--font); letter-spacing: 0.03em; text-transform: uppercase; border-radius: 99px; padding: 2px 8px; text-align: center; border: 1px solid var(--line); color: var(--muted); background: var(--lab-bg); white-space: nowrap; }
+.hw-badge.ok { color: var(--ok); background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.hw-badge.no { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.hw-open { border-bottom: 2px dotted var(--line-2); }
+mark.hw-old { background: color-mix(in srgb, var(--ok) 24%, transparent); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+
+/* Orwell lint */
+.hw-out mark { color: var(--ink); border-radius: 3px; padding: 0 2px; cursor: help; }
+mark.hw-k-passive { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+mark.hw-k-long { background: color-mix(in srgb, var(--lo) 24%, transparent); }
+mark.hw-k-cut { background: color-mix(in srgb, var(--warn) 28%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+mark.hw-k-cliche { background: color-mix(in srgb, var(--formal) 24%, transparent); }
+.hw-sent.long { border-bottom: 2px dashed var(--warn); }
+.hw-legend i { width: 14px; height: 10px; border-radius: 3px; }
+.hw-legend i.passive { background: color-mix(in srgb, var(--bad) 40%, transparent); }
+.hw-legend i.long { background: color-mix(in srgb, var(--lo) 42%, transparent); }
+.hw-legend i.cut { background: color-mix(in srgb, var(--warn) 46%, transparent); }
+.hw-legend i.cliche { background: color-mix(in srgb, var(--formal) 42%, transparent); }
+.hw-legend i.sent { background: none; border-bottom: 2px dashed var(--warn); height: 0; }
+
+/* Page budget */
+.hw-pages { position: relative; display: flex; height: 34px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--lab-bg); }
+.hw-pages > div { min-width: 0; display: flex; align-items: center; justify-content: center; font: 700 11.5px var(--font); color: var(--ink); border-right: 1px solid var(--card); overflow: hidden; white-space: nowrap; }
+.hw-pages .s0, .hw-swatch.s0 { background: color-mix(in srgb, var(--muted) 26%, var(--card)); }
+.hw-pages .s1, .hw-swatch.s1 { background: color-mix(in srgb, var(--accent) 30%, var(--card)); }
+.hw-pages .s2, .hw-swatch.s2 { background: color-mix(in srgb, var(--tech) 30%, var(--card)); }
+.hw-pages .s3, .hw-swatch.s3 { background: color-mix(in srgb, var(--formal) 28%, var(--card)); }
+.hw-pages .s4, .hw-swatch.s4 { background: color-mix(in srgb, var(--ok) 28%, var(--card)); }
+.hw-pages .s5, .hw-swatch.s5 { background: color-mix(in srgb, var(--warn) 30%, var(--card)); }
+.hw-limit { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2.5px dashed var(--bad); }
+.hw-bars { display: grid; gap: 4px; }
+.hw-bars-title { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.hw-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+/* Title check and introduction checklist */
+.hw-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.hw-checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; }
+.hw-checks li.ok > span:first-child { color: var(--ok); font-weight: 700; }
+.hw-checks li.no > span:first-child { color: var(--warn); font-weight: 700; }
+.hw-checks li.no { color: var(--ink-2); }
+.hw-checks .hw-hint { display: block; font-size: 12.5px; color: var(--muted); }
+.hw-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Classification drills (CGIE, threats) */
+.hw-drill { display: grid; gap: 10px; }
+.hw-row { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 10px 12px; display: grid; gap: 8px; }
+.hw-row.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.hw-sent-text { margin: 0; font-size: 14.5px; }
+.hw-choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.hw-choice .btn.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); opacity: 1; }
+.hw-choice .btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.hw-fb { font-size: 13.5px; border-radius: 8px; padding: 6px 10px; }
+.hw-fb[hidden] { display: none; }
+.hw-fb.good { background: var(--ok-soft); }
+.hw-fb.bad { background: var(--bad-soft); }
+.hw-fb b { color: var(--ink); }
+.hw-assembled { font-size: 14.5px; line-height: 1.75; }
+
+@media (max-width: 560px) {
+  .hw-flow { grid-template-columns: 1fr; gap: 4px; }
+  .hw-badge { justify-self: start; }
+}

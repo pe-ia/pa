@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Write a Good Paper · PA Study</title>
+  <meta name="description" content="Interactive study page for the 02242 Program Analysis lecture on writing a good paper: one point per paragraph, flow and old-to-new, active voice, the structure of a paper, the CGIE model, the introduction, evaluation and threats to validity, and related work.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239c1f5f'/%3E%3Cpath d='M10 8v16M10 16h12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/highlight/theme.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/how-to-write-a-paper.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" type="button" data-nav-toggle aria-label="Open contents">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    Contents
+  </button>
+  <span class="topbar-progress"><span data-progress-answered>0 / 0</span> answered</span>
+</header>
+<div class="scrim"></div>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Lecture contents">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PA</span>
+      <span class="brand-text"><b>PA Study</b><span>Program Analysis</span></span>
+    </a>
+
+    <div class="progress-card">
+      <div class="progress-row"><span>Questions answered</span><b data-progress-answered>0 / 0</b></div>
+      <div class="progress-bar"><span data-progress-bar></span></div>
+      <div class="progress-sub"><span>Right on first try: <b data-progress-first>0</b></span><button class="link-btn" type="button" data-quiz-reset>Reset</button></div>
+    </div>
+
+    <nav class="toc" data-toc></nav>
+
+    <div class="sidebar-foot">
+      <a class="icon-btn" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        All lectures
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        Theme
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+
+      <div class="hero">
+        <div class="crumbs"><a href="index.html">PA Study</a> / Week 11: How to Write a Good Paper</div>
+        <h1>How to Write a Good Paper</h1>
+        <p class="hero-lead">Remember the reader! Your project ends as a paper, and the paper is what the censor has read before you walk into the exam. This week there is no new analysis. It is about getting what you built into somebody else's head: first how to write coherently (one point per paragraph, old before new, active voice), then how to structure a paper so that every part does its job, from the title that ten thousand people see to the technical sections that ten people read.</p>
+        <div class="hero-meta">
+          <span class="chip">13 topics</span>
+          <span class="chip">8 interactive tools</span>
+          <span class="chip" data-qcount>questions</span>
+          <span class="chip">Notes: C. G. Kalhauge, DTU Compute</span>
+        </div>
+        <div class="layers" aria-label="How each topic is explained">
+          <span class="layer-chip l-plain">In plain words</span>
+          <span class="layer-chip l-tech">How it works</span>
+          <span class="layer-chip l-formal">Formally</span>
+        </div>
+        <div class="callout course"><span class="co-tag">Course</span>Week 10 was a lab day without a lecture, so there is no Week 10 page. The <a href="course-guide.html#writing">course guide</a> has a short summary of this lecture next to the project rules; this page is the full version. In the "Formally" blocks, the numbered rules restate the notes' advice as rules you can check a draft against. Their wording is this site's, not the notes'.</div>
+      </div>
+
+      <!-- ================================================================ -->
+      <div class="part-head"><span class="part-label">Part 1</span><h2>How to write coherently</h2></div>
+
+      <!-- 01 -->
+      <section class="topic" id="reader" data-part="Write coherently" data-short="Remember the reader">
+        <header class="topic-head">
+          <span class="topic-num">01</span>
+          <div><h2>Remember the reader</h2><p class="kicker">Most readers are pressed for time</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>You hand a stranger ten pages and ask for an hour of their evening. They did not ask for it, there are twenty more papers in the pile, and they do not know what you know. Every sentence they have to read twice costs you a little of their goodwill. Clear writing is not decoration. It is the only way your work gets from your head into theirs.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>The most important thing you can do when writing a paper is to write <strong>clearly and coherently</strong>.</li>
+                <li>Most readers are pressed for time, and reading your paper is rarely their priority. Do not waste their interest with convoluted or incoherent text.</li>
+                <li>The lecture has two parts: general advice on how to write coherently (Part 1 of this page), and specific advice on how to structure a paper (Part 2).</li>
+                <li>Most of the material summarises two talks, both worth an hour of your time: Simon Peyton Jones, <a href="https://youtu.be/WP-FkUaOcOM">How to Write a Great Research Paper</a>, and Derek Dreyer, <a href="https://youtu.be/aZp4vZccI6Q">How To Write Papers So People Can Read Them</a>.</li>
+                <li>In this course the reader is concrete: the teacher and the censor read your paper before the oral exam, and your <a href="course-guide.html#proposal">proposal</a> is roughly the introduction of that paper.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.1</span> The reader you write for</p>
+            <p>Write for a reader who (1) is intelligent, (2) has not seen your project, and (3) may stop reading after any sentence. Whatever they have read when they stop should be the most useful part of the paper that fits in that much text.</p>
+          </div>
+          <p class="read">"Assume a smart stranger with no time. Put first what they must not miss."</p>
+        </div>
+        <div class="callout warn"><span class="co-tag">Careful</span>The notes spell the second speaker "Derick Dreyer". His name is Derek Dreyer.</div>
+        <div class="quiz" data-quiz="reader"></div>
+      </section>
+
+      <!-- 02 -->
+      <section class="topic" id="one-point" data-part="Write coherently" data-short="One point per paragraph">
+        <header class="topic-head">
+          <span class="topic-num">02</span>
+          <div><h2>One point per paragraph</h2><p class="kicker">Say it first, then support it</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>A paragraph is a box with a label on the front. The label is the first sentence, and everything inside the box backs it up. A reader in a hurry reads only the labels and still gets your argument. If a box holds two things, make two boxes. If you cannot write the label, you do not know yet what the paragraph is for.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>Every paragraph has <strong>exactly one main point</strong>.</li>
+                <li>The point is expressed as a sentence <strong>at the beginning</strong> of the paragraph.</li>
+                <li>The rest of the paragraph is <strong>supporting evidence</strong> for that point.</li>
+                <li>If you write this way, readers are much more likely to get your point, even when they skim the paper.</li>
+              </ul>
+              <div class="callout"><p><strong>Don't (the point comes last):</strong> We ran the fuzzer for one second per method. Some methods have loops. The static analysis took 40 ms on average. On the methods with loops, the fuzzer missed three assertion errors that the static analysis reported, so the two analyses complement each other.</p>
+              <p><strong>Do (the point comes first):</strong> The fuzzer and the static analysis complement each other. On the methods with loops, the fuzzer missed three assertion errors that the static analysis reported. On all other methods, the fuzzer confirmed every warning within one second.</p>
+              <p>(An invented example, written for this page.)</p></div>
+              <ul>
+                <li><strong>The skim test:</strong> read only the first sentence of each paragraph of a section, in order. If that reads like a summary of the section, the paragraphs are doing their job.</li>
+                <li><strong>Two typical failures:</strong> a paragraph that warms up for three sentences before saying anything, and a paragraph that makes a second point halfway through. Fix the first by moving the point up, the second by splitting.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.2</span> One point per paragraph</p>
+            <p>A paragraph with sentences $s_1, s_2, \ldots, s_n$ is well formed if there is one claim $p$ such that $s_1$ states $p$, and every later sentence $s_i$ ($i \geq 2$) supports $p$: it is evidence, an example, an explanation or a consequence of $p$.</p>
+          </div>
+          <div class="thm">
+            <p class="def-head"><span class="def-kind">Consequence 11.3</span> The skim test</p>
+            <p>If every paragraph of a section is well formed with points $p_1, \ldots, p_k$, then the first sentences alone state $p_1, \ldots, p_k$. A reader who reads only those sentences has read every point of the section.</p>
+          </div>
+          <p class="read">"First sentence: the point. Everything after it: why you should believe the point. Nothing else."</p>
+        </div>
+        <div data-lab="skim"></div>
+        <div class="quiz" data-quiz="one-point"></div>
+      </section>
+
+      <!-- 03 -->
+      <section class="topic" id="flow" data-part="Write coherently" data-short="Flow and old-to-new">
+        <header class="topic-head">
+          <span class="topic-num">03</span>
+          <div><h2>Flow and old-to-new</h2><p class="kicker">Start with what the reader knows, end with what is new</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>Think of stepping stones across a stream. Each sentence starts on the stone the reader is standing on and ends on the next one. When a sentence starts on a stone far away, the reader has to jump, and some of them fall in.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>Every sentence should fit into the structure of its paragraph. This is called <strong>flow</strong>.</li>
+                <li>Flow breaks when a sentence introduces <strong>new information at its start</strong>, so that it seems unrelated to the sentences before it.</li>
+                <li>A good sentence <strong>starts with old information and ends with new information</strong>.</li>
+              </ul>
+              <div class="callout"><p><strong>Don't (no flow):</strong> Program analysis is one of the most fun disciplines in computer science. After taking this course, we hope that the students will also feel this as well. <em>Concolic execution is a great example of why people should understand program analysis. Sadly, it is not well known.</em></p>
+              <p><strong>Do (flow):</strong> Program analysis is one of the most fun disciplines in computer science. After taking this course, we hope you will feel that way as well. <em>One example of a program analysis that might entice students to take and enjoy the course is concolic execution. Unfortunately, concolic execution is not well known.</em></p></div>
+              <ul>
+                <li><strong>Why the second version works:</strong> "One example of a program analysis" picks up <em>program analysis</em>, which the reader already has, and the sentence ends on the new thing, <em>concolic execution</em>. The next sentence starts with concolic execution, which is old by now, and ends with what is new about it.</li>
+                <li><strong>Why the first version jolts:</strong> "Concolic execution" arrives as the first words of a sentence, before the reader knows why it is there.</li>
+                <li><strong>What counts as old:</strong> anything from earlier sentences, a word that points back (this, these, it, such), or something every reader of your paper knows.</li>
+                <li><strong>Two shapes that flow:</strong> a <em>chain</em>, where each sentence starts with what the previous one ended on, and a <em>fixed topic</em>, where several sentences in a row start with the same thing and each adds something new about it.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Definition 11.4</span> Topic and stress position</p>
+            <p>The <strong>topic position</strong> of a sentence is its beginning: what the sentence is about. The <strong>stress position</strong> is its end: what the reader takes away from it. (The terms are from Gopen and Swan, 1990.)</p>
+          </div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.5</span> Old to new</p>
+            <p>In a paragraph $s_1, \ldots, s_n$, for every $i \geq 2$ the topic position of $s_i$ refers to something the reader already has (from $s_1, \ldots, s_{i-1}$ or from common knowledge), and the new information of $s_i$ stands in its stress position. The two common shapes are
+            $$\text{chain: } \mathrm{topic}(s_{i+1}) = \mathrm{stress}(s_i) \qquad\qquad \text{fixed topic: } \mathrm{topic}(s_{i+1}) = \mathrm{topic}(s_i).$$</p>
+          </div>
+          <p class="read">"Begin each sentence where the reader is. End it where you want them to be."</p>
+        </div>
+        <div data-lab="flow"></div>
+        <div class="quiz" data-quiz="flow"></div>
+      </section>
+
+      <!-- 04 -->
+      <section class="topic" id="active-voice" data-part="Write coherently" data-short="Active voice">
+        <header class="topic-head">
+          <span class="topic-num">04</span>
+          <div><h2>Active voice</h2><p class="kicker">Somebody does everything. Say who.</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>"The window was broken" leaves out the most interesting part: who broke it. "Sam broke the window" is shorter and tells you. A paper in the passive voice is full of things that just happen, with nobody doing them, and the reader has to guess whether you did it, your tool did it, or somebody else's paper did it.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li><strong>Active voice</strong> means every action in a sentence is done by a subject. <strong>Passive voice</strong> is when it is not.</li>
+                <li>Far too many people try to sound smart or academic by writing in the passive. Do not do that. The active voice is much easier to read.</li>
+                <li>When <em>you</em> did something, use <strong>we</strong>.</li>
+              </ul>
+              <div class="callout"><p><strong>Don't:</strong> A thorough investigation of the causes of the inaccuracies in the analysis was done, and no clear cause was found.<br><strong>Do:</strong> We did a thorough investigation of the inaccuracies in the analysis, and we found no clear cause.</p>
+              <p><strong>Don't:</strong> Contained in this paper, are many truths!<br><strong>Do:</strong> This paper contains many truths!</p></div>
+              <ul>
+                <li><strong>How to spot it:</strong> a form of "to be" (is, are, was, were, been) followed by a past participle (done, found, shown, implemented). The doer is missing, or pushed to the end with "by".</li>
+                <li><strong>How to fix it:</strong> ask "who did this?" and make the answer the subject of the sentence.</li>
+                <li><strong>Why it matters at the exam:</strong> "the analysis was extended with widening" does not say whether you did it or whether it came with the course code. "We extended the analysis with widening" claims the work.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Definition 11.6</span> Active and passive voice</p>
+            <p>A clause is in the <strong>active voice</strong> if its grammatical subject is the one who performs the action of its verb. It is in the <strong>passive voice</strong> if its subject is what the action is done to. In English the passive is a form of <em>to be</em> plus a past participle, and the performer is left out or added with <em>by</em>.</p>
+          </div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.7</span> Name who acts</p>
+            <p>For every action in a sentence, make the performer the subject. If the performer is the authors, the subject is <em>we</em>.</p>
+          </div>
+        </div>
+        <div class="callout warn"><span class="co-tag">Careful</span>The rule is about readability, not about banning a grammatical form. A passive can be the better choice when nobody cares who acted, or when it keeps old information at the start of the sentence (topic 03). That is what Orwell's sixth rule in the next topic is for. The tool in the next topic marks passives for you; read each one and decide.</div>
+        <div class="quiz" data-quiz="active-voice"></div>
+      </section>
+
+      <!-- 05 -->
+      <section class="topic" id="read-aloud" data-part="Write coherently" data-short="Read aloud, Orwell's rules">
+        <header class="topic-head">
+          <span class="topic-num">05</span>
+          <div><h2>Read it aloud, and Orwell's six rules</h2><p class="kicker">Your ear catches what your eye forgives</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>You have read your own draft so often that your eyes slide over it. Your mouth cannot do that. Read the text out loud, and you will stumble in exactly the places where your reader will.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li><strong>Read aloud.</strong> It is a very useful way to find out whether your writing is coherent. You will quickly hear whether your sentences make sense.</li>
+                <li><strong>(Extra) Orwell's six rules</strong> for clear prose, from his essay <em>Politics and the English Language</em> (1946):
+                  <ol>
+                    <li>Never use a metaphor, simile, or other figure of speech which you are used to seeing in print.</li>
+                    <li>Never use a long word where a short one will do.</li>
+                    <li>If it is possible to cut a word out, always cut it out.</li>
+                    <li>Never use the passive where you can use the active.</li>
+                    <li>Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.</li>
+                    <li>Break any of these rules sooner than say anything outright barbarous.</li>
+                  </ol></li>
+              </ul>
+              <div class="table-wrap">
+                <table class="dt">
+                  <thead><tr><th>Rule</th><th>In a paper, instead of</th><th>write</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">1</td><td>"the low-hanging fruit", "the holy grail of program analysis"</td><td>what you actually mean: "the cases that are cheap to find", "what every analysis wants"</td></tr>
+                    <tr><td class="mono">2</td><td>"utilize", "methodology", "demonstrate"</td><td>"use", "method", "show"</td></tr>
+                    <tr><td class="mono">3</td><td>"in order to", "it should be noted that", "very"</td><td>"to", nothing, nothing</td></tr>
+                    <tr><td class="mono">4</td><td>"the warnings were confirmed"</td><td>"the fuzzer confirmed the warnings"</td></tr>
+                    <tr><td class="mono">5</td><td>jargon that has an everyday word</td><td>the everyday word. A technical term you need, such as <em>widening</em> or <em>sound</em>, has no everyday equivalent: define it once, then use it.</td></tr>
+                    <tr><td class="mono">6</td><td>a sentence that got worse by following rules 1 to 5</td><td>the version that reads best</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.8</span> The read-aloud test</p>
+            <p>A sentence passes if you can read it aloud once, at speaking pace, without stumbling, restarting or running out of breath. A paragraph passes if all of its sentences pass and you never have to look back to see what a sentence refers to.</p>
+          </div>
+        </div>
+        <div data-lab="lint"></div>
+        <div class="quiz" data-quiz="read-aloud"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <div class="part-head"><span class="part-label">Part 2</span><h2>How to structure your paper</h2></div>
+
+      <!-- 06 -->
+      <section class="topic" id="structure" data-part="Structure the paper" data-short="The shape of a paper">
+        <header class="topic-head">
+          <span class="topic-num">06</span>
+          <div><h2>The shape of a paper</h2><p class="kicker">Fewer readers at every section</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>A newspaper puts the news in the headline, the summary in the first paragraph and the details at the bottom, because most readers stop early. A paper works the same way. Ten thousand people see your title. Ten read your proofs. So the parts that most people read deserve the most care.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <p>In general, a paper is structured something like this:</p>
+              <div class="funnel" aria-label="Length and readers per part of a paper">
+                <div style="--w:100%"><b>Title</b><span>1 sentence &middot; 10,000 readers</span></div>
+                <div style="--w:86%"><b>Abstract</b><span>1 to 2 paragraphs &middot; 1,000 readers</span></div>
+                <div style="--w:72%"><b>Introduction</b><span>1 to 2 pages &middot; 100 readers</span></div>
+                <div style="--w:60%"><b>Key idea</b><span>2 to 3 pages &middot; 50 readers</span></div>
+                <div style="--w:46%"><b>Technical meat</b><span>3 to 5 pages &middot; 10 readers</span></div>
+                <div style="--w:72%"><b>Related work</b><span>1 to 2 pages &middot; 100 readers</span></div>
+                <div style="--w:72%"><b>Conclusion</b><span>0 to 1/2 page &middot; 100 readers</span></div>
+              </div>
+              <ul>
+                <li>Some of these parts cover several sections, and the sections may have other names. The structure is often the same.</li>
+                <li>The reader counts are orders of magnitude, not measurements. The point is the shape: the audience shrinks tenfold from title to abstract to introduction, and comes back for related work and the conclusion.</li>
+                <li><strong>What follows from the shape:</strong> each part has to work for a reader who stops right after it. The title alone must say what the paper is about; the abstract alone must tell the whole story; the introduction alone must make all your claims.</li>
+                <li>In the course's <a href="course-guide.html#paper-requirements">paper requirements</a>, "Example" is the key idea, and "Approach and theory" plus "Evaluation" are the technical meat. The paper may be at most 10 pages, excluding the appendix.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.9</span> Every part stands on what came before</p>
+            <p>Order the parts as title, abstract, introduction, key idea, technical meat. Each part must be understandable from the parts before it, and each part retells the paper at a finer level of detail than the part before. Related work and the conclusion are written for readers who skipped the technical meat.</p>
+          </div>
+        </div>
+        <div data-lab="budget"></div>
+        <div class="quiz" data-quiz="structure"></div>
+      </section>
+
+      <!-- 07 -->
+      <section class="topic" id="title" data-part="Structure the paper" data-short="The title">
+        <header class="topic-head">
+          <span class="topic-num">07</span>
+          <div><h2>The title</h2><p class="kicker">One sentence, ten thousand readers</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>The title is the sign above the shop door. Nearly everyone who ever meets your paper sees only this, in a list of other titles, and decides in a second whether to walk in. A sign that says "Shop" does not help them.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>The title is the most important part of the paper, because it is what invites people to read it.</li>
+                <li>Use <strong>keywords that people recognise</strong>.</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="dt">
+                  <thead><tr><th>Bad title</th><th>Why</th></tr></thead>
+                  <tbody>
+                    <tr><td>Project 10</td><td>Says nothing about the work.</td></tr>
+                    <tr><td>Group 10</td><td>A waste of space: your group is in the author list.</td></tr>
+                    <tr><td>Program Analysis</td><td>Does not tell the reader anything.</td></tr>
+                    <tr><td>Testcase Prediction</td><td>Ambiguous, and the method is not clear.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-wrap">
+                <table class="dt">
+                  <thead><tr><th>Good title</th><th>What it does</th><th>How</th></tr></thead>
+                  <tbody>
+                    <tr><td>Test Case Selection using Static Call-Graph Analysis</td><td>test case selection</td><td>static call-graph analysis</td></tr>
+                    <tr><td>Testing Static Analysis using LLM-Synthesized Code</td><td>testing static analysis</td><td>LLM-synthesized code</td></tr>
+                    <tr><td>Confirming Static Analysis Results using Directed Dynamic Analysis</td><td>confirming static analysis results</td><td>directed dynamic analysis</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li>All three good titles have the same shape: <strong>what the paper achieves, using which technique</strong>. The two right-hand columns are this page's reading of them; the notes only list the titles.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.10</span> A title that works</p>
+            <p>A title should name (1) the goal or problem and (2) the technique, in keywords that a reader of the field would recognise or search for. It should contain no word that is equally true of every paper in the course.</p>
+          </div>
+        </div>
+        <div data-lab="title"></div>
+        <div class="quiz" data-quiz="title"></div>
+      </section>
+
+      <!-- 08 -->
+      <section class="topic" id="cgie" data-part="Structure the paper" data-short="Abstract and introduction: CGIE">
+        <header class="topic-head">
+          <span class="topic-num">08</span>
+          <div><h2>Abstract and introduction: the CGIE model</h2><p class="kicker">Context, Gap, Innovation, Evaluation</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>A good abstract is a story in four beats. Here is a world you care about. Here is what is broken in it. Here is our idea. Here is the evidence that it works. If a beat is missing, the reader fills it in themselves, and usually not in your favour.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>The abstract and the introduction are the <strong>most important parts</strong> of the paper. After reading them, the censor knows the <strong>maximum grade</strong> you can get; the rest of the paper is about proving that you deserve it.</li>
+                <li>So the notes recommend writing the introduction <strong>before</strong> the rest of the paper, or even before finishing the work.</li>
+                <li>Use the <strong>CGIE model</strong> for both:
+                  <ul>
+                    <li><strong>Context:</strong> what the reader needs to know to be motivated about the problem.</li>
+                    <li><strong>Gap:</strong> why current approaches do not solve the problem completely.</li>
+                    <li><strong>Innovation:</strong> your key idea and how you set yourself apart from the rest, including how you perform on the problem.</li>
+                    <li><strong>Evaluation:</strong> how you have shown that it works.</li>
+                  </ul></li>
+              </ul>
+              <div class="callout"><p><span class="cg cg-c"><em>(Context)</em> The regression test suites of large software projects can contain thousands of tests. Running all of these tests can take multiple days. Selecting which tests to run is therefore crucial to maintain developer productivity.</span> <span class="cg cg-g"><em>(Gap)</em> Currently, developers manually select which tests to run after a change. This is inefficient and error-prone.</span></p>
+              <p><span class="cg cg-i"><em>(Innovation)</em> <strong>In this paper,</strong> we use syntactic static analysis and information logged in an initial run of the test-suite to predict which tests might have changed. Our key insight is...</span> <span class="cg cg-e"><em>(Evaluation)</em> In a case study, we ran our approach on Maven, which has 8323 tests. Over the last 300 commits we were able to correctly predict 98 % of the changed tests, and were able to on average save 23.2 minutes of test time per commit.</span></p></div>
+              <ul>
+                <li><strong>"In this paper,"</strong> is the hinge. Everything before it is about the world; everything after it is about you.</li>
+                <li><strong>"Our key insight is"</strong> names the one idea the reader should remember.</li>
+                <li><strong>The evaluation has numbers:</strong> 8323 tests, 300 commits, 98 %, 23.2 minutes. "It works well" is not an evaluation.</li>
+                <li>The notes point to three papers whose abstracts and introductions are worth copying the shape of: <a href="https://dl.acm.org/doi/10.1145/1065944.1065952">Composable Memory Transactions</a>, <a href="https://dl.acm.org/doi/10.1145/3236774">Build Systems &agrave; la Carte</a> and <a href="https://dl.acm.org/doi/10.1145/3371102">RustBelt Meets Relaxed Memory</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Definition 11.11</span> The CGIE model</p>
+            <p>An abstract is four parts in this order, each answering one question:</p>
+            <div class="table-wrap"><table class="gloss">
+              <tr><td>C</td><td>Context</td><td>What is the problem, and why should the reader care?</td></tr>
+              <tr><td>G</td><td>Gap</td><td>Why do current approaches not solve it completely?</td></tr>
+              <tr><td>I</td><td>Innovation</td><td>What is your key idea, and what sets it apart?</td></tr>
+              <tr><td>E</td><td>Evaluation</td><td>How have you shown that it works?</td></tr>
+            </table></div>
+          </div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.12</span> The introduction is an expanded abstract</p>
+            <p>The introduction has the same four parts in the same order. Each part of the abstract grows from a sentence or two into one or more paragraphs.</p>
+          </div>
+          <p class="read">"World, problem with the world, our idea, proof. In that order, twice: once in a paragraph, once in a page or two."</p>
+        </div>
+        <div class="callout warn"><span class="co-tag">Careful</span>The notes literally say "After reading <em>the paper</em>, the censor knows the maximum grade you can get". The sentence stands in the section on the abstract and introduction and is followed by the advice to write the introduction first, so this page reads it as "after reading the abstract and introduction".</div>
+        <div data-lab="cgie"></div>
+        <div class="quiz" data-quiz="cgie"></div>
+      </section>
+
+      <!-- 09 -->
+      <section class="topic" id="introduction" data-part="Structure the paper" data-short="What the introduction adds">
+        <header class="topic-head">
+          <span class="topic-num">09</span>
+          <div><h2>What the introduction adds</h2><p class="kicker">References, an example, a diagram, and a list of contributions</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>The abstract is the trailer and the introduction is the first ten minutes of the film. It tells the same story, with room to show things: one concrete case, one picture of how the pieces fit together, and at the end a list of exactly what you claim, so that nobody has to guess.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <p>The introduction is essentially an expanded abstract, with some notable differences. You should:</p>
+              <ol>
+                <li><strong>Make references to prior work to highlight the gap.</strong> Not all of them; that is what the related work section is for.</li>
+                <li><strong>Use the extra space for a small motivating example.</strong> It anchors the reader, so they concretely know what you want to do.</li>
+                <li><strong>Include a process diagram.</strong> It makes your idea much easier to understand.</li>
+                <li><strong>End with a bullet list of contributions, including forward references.</strong> This highlights your contributions and says where to read about each. <em>Don't ask your reader to guess what you did!</em></li>
+              </ol>
+              <div class="stage hw-diagram">
+                <svg viewBox="0 0 760 190" role="img" aria-label="Process diagram: a commit and the log of a first full test run go into a syntactic analysis, which gives the predicted tests, which are then run.">
+                  <defs><marker id="hw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hw-head" d="M0 0L10 5L0 10z"/></marker></defs>
+                  <rect class="hw-box in" x="10" y="18" width="160" height="54" rx="9"/>
+                  <text class="hw-t" x="90" y="41" text-anchor="middle">A commit</text>
+                  <text class="hw-s" x="90" y="59" text-anchor="middle">the changed code</text>
+                  <rect class="hw-box in" x="10" y="118" width="160" height="54" rx="9"/>
+                  <text class="hw-t" x="90" y="141" text-anchor="middle">One full test run</text>
+                  <text class="hw-s" x="90" y="159" text-anchor="middle">logged once, up front</text>
+                  <rect class="hw-box mid" x="250" y="68" width="180" height="54" rx="9"/>
+                  <text class="hw-t" x="340" y="91" text-anchor="middle">Syntactic analysis</text>
+                  <text class="hw-s" x="340" y="109" text-anchor="middle">which tests can change?</text>
+                  <rect class="hw-box out" x="500" y="68" width="130" height="54" rx="9"/>
+                  <text class="hw-t" x="565" y="91" text-anchor="middle">Predicted tests</text>
+                  <text class="hw-s" x="565" y="109" text-anchor="middle">a small subset</text>
+                  <rect class="hw-box out" x="680" y="68" width="70" height="54" rx="9"/>
+                  <text class="hw-t" x="715" y="100" text-anchor="middle">Run</text>
+                  <path class="hw-line" d="M170 45 C 215 45, 205 85, 248 88" marker-end="url(#hw-arrow)"/>
+                  <path class="hw-line" d="M170 145 C 215 145, 205 105, 248 102" marker-end="url(#hw-arrow)"/>
+                  <path class="hw-line" d="M430 95 L 498 95" marker-end="url(#hw-arrow)"/>
+                  <path class="hw-line" d="M630 95 L 678 95" marker-end="url(#hw-arrow)"/>
+                </svg>
+              </div>
+              <p class="hw-cap">A process diagram for the notes' test selection example: what goes in on the left, your technique in the middle, what comes out on the right. Drawn for this page; the notes describe this approach only in words.</p>
+              <div class="callout"><p><strong>A contribution list, continuing the same example</strong> (invented for this page):</p>
+              <p>In summary, we make the following contributions:</p>
+              <ul>
+                <li>a syntactic analysis that maps a commit to the tests it can affect (Section 3),</li>
+                <li>an argument for when its prediction cannot miss a changed test (Section 4),</li>
+                <li>a case study on 300 commits of Maven, in which it predicts 98 % of the changed tests (Section 6).</li>
+              </ul></div>
+              <ul>
+                <li><strong>Each bullet is a claim the reader can check</strong>, with the section that backs it up. In his talk, Peyton Jones calls this making contributions <em>refutable</em>: "we describe our tool" cannot be wrong and therefore says nothing; "it predicts 98 % of the changed tests (Section 6)" can be checked.</li>
+                <li><strong>The forward references replace the outline.</strong> Peyton Jones also advises against the paragraph "The rest of this paper is structured as follows": the contribution list already says where everything is.</li>
+                <li>The course's <a href="course-guide.html#paper-requirements">paper requirements</a> ask the introduction for the motivation and problem (with examples), the problem as a research question, a short description of the solution, and this list of contributions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.13</span> What an introduction contains</p>
+            <p>An introduction is C, G, I, E in order (Rule 11.12), and in addition: citations of prior work inside G; one small motivating example; one process diagram; and, as its last element, a list of contributions $c_1, \ldots, c_n$ where every $c_i$ carries a forward reference to the section that delivers it.</p>
+          </div>
+          <p class="read">"Tell the story, show one case, draw one picture, and finish with the list of what you claim and where each claim is proved."</p>
+        </div>
+        <div data-lab="intro"></div>
+        <div class="quiz" data-quiz="introduction"></div>
+      </section>
+
+      <!-- 10 -->
+      <section class="topic" id="key-idea" data-part="Structure the paper" data-short="Key idea">
+        <header class="topic-head">
+          <span class="topic-num">10</span>
+          <div><h2>Key idea</h2><p class="kicker">Show it on an example before the theory</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>Before a chess book explains the theory of an opening, it plays through one game. After that game you know what the theory is for. Do the same with your approach: take one small program and walk it through everything you do, before any definition appears.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>Illustrate your approach, possibly a <strong>limited version</strong> of it, ideally with one or more <strong>examples</strong>.</li>
+                <li>Write the section so that <strong>people with limited knowledge of your field</strong> can read it. Half of the introduction's readers are still here (about 50), and most of them will not go on to the technical sections.</li>
+                <li>The notes name sections 2 and 3 of Kalhauge and Palsberg (2019), <a href="https://www.doi.org/10.1145/3338906.3338956">Binary reduction of dependency graphs</a>, as a good example.</li>
+                <li>In the course's paper this is the <strong>Example</strong> section (1 to 2 pages): "an example illustrating your approach".</li>
+                <li><strong>A way to write it:</strong> take the motivating example from the introduction and follow it through every box of your process diagram, showing what each step produces. A limited version is fine: handle the simple case here, say that you do, and leave the general case to the theory.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.14</span> The key idea stands alone</p>
+            <p>The key idea section may use only the introduction and general knowledge. The technical sections may use the key idea section. A reader who stops after the key idea should be able to explain your approach on an example, without being able to prove anything about it.</p>
+          </div>
+        </div>
+        <div class="quiz" data-quiz="key-idea"></div>
+      </section>
+
+      <!-- 11 -->
+      <section class="topic" id="technical" data-part="Structure the paper" data-short="Technical meat: theory, implementation">
+        <header class="topic-head">
+          <span class="topic-num">11</span>
+          <div><h2>Technical meat: theory and implementation</h2><p class="kicker">What ten readers read to really understand</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>This is the part for the reader who wants to check your work or build on it. They need to know why the idea is correct and what you had to change to make it run. They do not need a tour of your source files.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>The technical meat is what people read to really understand what you have done. It has three parts: <strong>theory</strong>, <strong>implementation</strong> and <strong>evaluation</strong> (next topic).</li>
+                <li><strong>Theory:</strong> argue that your approach is <strong>sound, using math</strong>. Depending on what you have done, this can be more or less rigorous. In this course that usually means the tools of the lectures: a <a href="bounded-static-analysis.html#galois">Galois connection</a> for an abstraction, a <a href="unbounded-static-analysis.html#proving-widening">termination argument</a> for a widening operator, or a statement of what a dynamic analysis <a href="introduction.html#sound-complete">can and cannot conclude</a>.</li>
+                <li><strong>Implementation:</strong> explain how you turned the theoretical idea into a tool. Implementation is often uninteresting to the reader, so spend <strong>no more than a paragraph or two</strong> on it.</li>
+                <li>Focus on <strong>how the implementation differs from the theory</strong> you laid out. Hopefully, the differences are small.</li>
+              </ul>
+              <div class="callout"><p><strong>Don't:</strong> a walk through your classes and files, one paragraph each.</p>
+              <p><strong>Do:</strong> "We implemented the analysis as described in Section 4, with two differences. First, ... Second, ..."</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.15</span> Theory states, implementation differs</p>
+            <p>The theory part states the approach $T$ and argues that $T$ is sound. The implementation part describes the tool $I$ only through the difference between $I$ and $T$. If $I$ behaves as $T$ says, the implementation part is short.</p>
+          </div>
+        </div>
+        <div class="quiz" data-quiz="technical"></div>
+      </section>
+
+      <!-- 12 -->
+      <section class="topic" id="evaluation" data-part="Structure the paper" data-short="Evaluation, threats to validity">
+        <header class="topic-head">
+          <span class="topic-num">12</span>
+          <div><h2>Evaluation and threats to validity</h2><p class="kicker">The evaluation is the reason for the implementation</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>You claimed your idea is better. The evaluation is where you prove it, like a fair race: say what "better" means, run both runners on the same track, report the times, and then say honestly what could have tilted the track.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>The evaluation should show that your new technique is <strong>better on your problem</strong>.</li>
+                <li>Start the section with a <strong>summary of the evaluation</strong> and a list of <strong>sub-research questions</strong>, which each answer part of the main research question.</li>
+              </ul>
+              <div class="callout"><p>In this section, we answer our main research question:</p>
+              <p><em>Is static analysis better, in terms of speed and accuracy, than dynamic at detecting information flow bugs?</em></p>
+              <p>To evaluate this, we choose a benchmark of real java programs with information flow problems (see Section 6.1), and implemented both a static and dynamic version of the information flow algorithm (see Section 6.2). We then asked two questions:</p>
+              <ol>
+                <li>"How fast is the analysis?" We ran both algorithms on the benchmark suite, and found that the dynamic analysis was 2.01x faster than the static analysis if limited to 10 inputs, however if we ran the dynamic analysis until the precision matched that of the static analysis it was 5x slower (see Section 6.3).</li>
+                <li>"Can we tune the dynamic analysis?" Inspired by the last experiment, we considered that the dynamic analysis could be tuned to give arbitrary performance...</li>
+              </ol>
+              <p>While our experiments are limited by the scope (see Section 6.5), we conclude that dynamic analysis is faster, but also more imprecise than static analysis, in detecting information flow bugs.</p></div>
+              <ul>
+                <li>The rest of the evaluation fills out those sections. Three things to check. Did you:
+                  <ol>
+                    <li><strong>answer your research question?</strong> If not, change the question.</li>
+                    <li><strong>analyse your results statistically?</strong> Does your result vary?</li>
+                    <li><strong>think of threats to validity?</strong> Otherwise, reduce your scope.</li>
+                  </ol></li>
+                <li>Always include a section about the possible problems of your experiment, called <strong>threats to validity</strong>. There are two kinds:
+                  <ul>
+                    <li><strong>Internal validity</strong> is about measuring errors in your experiment that might have caused your analysis to be wrong.</li>
+                    <li><strong>External validity</strong> is that the scope of your experiment limits the inferences you can make.</li>
+                  </ul></li>
+              </ul>
+              <div class="callout"><p><strong>Internal:</strong> We tried to keep our system under test as quiet as possible, but laptops are inherently noisy. We have corrected for this by taking multiple measurements over time.</p>
+              <p><strong>External:</strong> Our experiment was run on a small set of Java benchmarks. While we tried to choose a representative set, our results might not generalize to other languages or specific use cases of Java.</p>
+              <p><strong>External:</strong> The implementations were both done by us, and while we have done our best to implement both analyses performantly and fairly, better implementations might exist that invalidate our results.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.16</span> The shape of an evaluation</p>
+            <p>An evaluation has one main research question $Q$ and sub-questions $Q_1, \ldots, Q_n$, each answering part of $Q$. Its opening states $Q$, the setup, every $Q_i$ with its answer and a reference to the subsection that supports it, and then the answer to $Q$. The subsections follow in the same order, and one of them is the threats to validity.</p>
+          </div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Definition 11.17</span> Internal and external validity</p>
+            <p>A threat to <strong>internal</strong> validity is a reason why what you measured may be wrong for the very experiment you ran. A threat to <strong>external</strong> validity is a reason why a correct measurement may not hold outside the scope of that experiment.</p>
+          </div>
+          <p class="read">"Internal: did we measure this right? External: does it also hold elsewhere?"</p>
+        </div>
+        <div class="callout warn"><span class="co-tag">Careful</span>The notes ask whether you "analyze your results <em>statically</em> (does your result vary?)". In an evaluation this means <strong>statistically</strong>: repeat the measurement and report how much it varies. The course has spent ten weeks on the other word.</div>
+        <div data-lab="threats"></div>
+        <div class="quiz" data-quiz="evaluation"></div>
+      </section>
+
+      <!-- 13 -->
+      <section class="topic" id="related-work" data-part="Structure the paper" data-short="Related work and conclusion">
+        <header class="topic-head">
+          <span class="topic-num">13</span>
+          <div><h2>Related work and conclusion</h2><p class="kicker">Explain why the alternatives do not solve your problem</p></div>
+        </header>
+        <div class="topic-grid single">
+          <div class="explain">
+            <div class="plain">
+              <div class="block-label">In plain words</div>
+              <p>Related work is not a reading list. It is the answer to the question every reader has by now: "could you not simply have used X?" For each X, say what it would have cost you or what it would have missed. The conclusion then says, briefly, what you did.</p>
+            </div>
+            <div class="tech">
+              <div class="block-label">How it works</div>
+              <ul>
+                <li>In the related work, describe <strong>how your work is different</strong> from the prior work.</li>
+                <li><strong>Do not just list</strong> related work. Spend the time explaining why you think each piece of related work does not solve your problem.</li>
+                <li>You can compare with <strong>academic papers</strong> (search with Google Scholar), <strong>known tools</strong>, or just <strong>techniques described during the course</strong>.</li>
+              </ul>
+              <div class="callout"><p><strong>Don't:</strong> There exist other techniques that also solve our problem, like fuzz testing and symbolic execution.</p>
+              <p><strong>Do:</strong> We could also have used fuzz testing to solve our problem, however it does have two major drawbacks compared to our technique. Firstly, it requires a... The same limitations apply to symbolic execution.</p></div>
+              <ul>
+                <li><strong>Why it comes late:</strong> in the structure above, related work stands after the technical meat. Peyton Jones gives the reason in his talk: a comparison only means something to a reader who already understands your idea. The introduction therefore cites just enough prior work to show the gap.</li>
+                <li>The course's <a href="course-guide.html#paper-requirements">paper requirements</a> ask for alternative techniques for the same problem, and for why the other techniques from the lectures were not used. Related work is where you show that you know the whole course.</li>
+                <li><strong>Conclusion:</strong> a recap of your project, at most half a page.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="formal">
+          <div class="block-label">Formally</div>
+          <div class="def">
+            <p class="def-head"><span class="def-kind">Rule 11.18</span> Compare, do not list</p>
+            <p>For every alternative $A$ you mention, state (1) what $A$ does, and (2) at least one concrete reason why $A$ does not solve your problem as well as your approach: something it requires, something it misses, or something it costs.</p>
+          </div>
+        </div>
+        <div class="quiz" data-quiz="related-work"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="topic" id="cheat-sheet" data-toc-extra="Cheat sheet">
+        <header class="topic-head">
+          <span class="topic-num">&Sigma;</span>
+          <div><h2>Cheat sheet</h2><p class="kicker">The rules worth remembering</p></div>
+        </header>
+        <div class="cheat">
+          <div class="cheat-item"><h3>The reader</h3><div class="mathbox">smart, new to your work, short of time</div><p>May stop after any sentence. Put first what they must not miss.</p></div>
+          <div class="cheat-item"><h3>Paragraph</h3><div class="mathbox">$s_1$ = the point; $s_2 \ldots s_n$ = support</div><p>One point per paragraph. Skim test: the first sentences alone summarise the section.</p></div>
+          <div class="cheat-item"><h3>Flow</h3><div class="mathbox">old $\to$ new</div><p>Start each sentence with what the reader has, end on what is new.</p></div>
+          <div class="cheat-item"><h3>Active voice</h3><div class="mathbox">who did it? "we"</div><p>"to be" + participle hides the doer. Name them.</p></div>
+          <div class="cheat-item"><h3>Read aloud, Orwell</h3><div class="mathbox">short word, fewer words, active</div><p>No stock phrases, no jargon with an everyday word. Break a rule before writing something ugly.</p></div>
+          <div class="cheat-item"><h3>Structure</h3><div class="mathbox">$10^4 \to 10^3 \to 100 \to 50 \to 10$ readers</div><p>Title, abstract, introduction, key idea, technical meat. Related work and conclusion: 100 again.</p></div>
+          <div class="cheat-item"><h3>Title</h3><div class="mathbox">what it achieves, using which technique</div><p>Keywords people recognise. Never "Group 10".</p></div>
+          <div class="cheat-item"><h3>CGIE</h3><div class="mathbox">Context, Gap, Innovation, Evaluation</div><p>Abstract and introduction. They set the maximum grade; the rest proves it.</p></div>
+          <div class="cheat-item"><h3>Introduction</h3><div class="mathbox">CGIE + citations + example + diagram + contributions</div><p>End with a bullet list of contributions with forward references.</p></div>
+          <div class="cheat-item"><h3>Key idea</h3><div class="mathbox">example first, 2 to 3 pages</div><p>A possibly limited version, readable with limited knowledge of the field.</p></div>
+          <div class="cheat-item"><h3>Technical meat</h3><div class="mathbox">theory, implementation, evaluation</div><p>Soundness with math. Implementation: a paragraph or two on how it differs from the theory.</p></div>
+          <div class="cheat-item"><h3>Evaluation</h3><div class="mathbox">$Q$ and $Q_1, \ldots, Q_n$, answered up front</div><p>Answer the question, analyse statistically, list threats: internal (measured wrong) and external (does not generalise).</p></div>
+          <div class="cheat-item"><h3>Related work</h3><div class="mathbox">for each alternative: why not?</div><p>Compare, do not list. Conclusion: a short recap.</p></div>
+        </div>
+      </section>
+
+      <section class="topic" id="checklist" data-toc-extra="Hand-in checklist">
+        <header class="topic-head">
+          <span class="topic-num">&check;</span>
+          <div><h2>Hand-in checklist</h2><p class="kicker">This lecture has no "until next time" questions, so here is the lecture as a list to tick off</p></div>
+        </header>
+        <div class="explain">
+          <div class="tech">
+            <div class="block-label">Before you hand in</div>
+            <ul>
+              <li><strong>Title:</strong> does it say what the paper achieves and with which technique, in words people recognise?</li>
+              <li><strong>Abstract:</strong> can you mark where C, G, I and E start? Does E contain numbers?</li>
+              <li><strong>Introduction:</strong> same four parts; prior work cited in the gap; a small motivating example; a process diagram; a bullet list of contributions with forward references at the end.</li>
+              <li><strong>Paragraphs:</strong> read only the first sentences. Is that a summary?</li>
+              <li><strong>Sentences:</strong> does each start with something the reader already has? Who performs each action?</li>
+              <li><strong>Key idea:</strong> is there one example that a reader outside the field can follow from input to result?</li>
+              <li><strong>Theory:</strong> is there an argument, with math, that the approach is sound?</li>
+              <li><strong>Implementation:</strong> at most two paragraphs, about the differences from the theory?</li>
+              <li><strong>Evaluation:</strong> does it open with the research question, the sub-questions and their answers? Is the variation of the results analysed? Is there a threats to validity section with internal and external threats?</li>
+              <li><strong>Related work:</strong> does every alternative come with a reason why it does not solve your problem?</li>
+              <li><strong>Everything:</strong> have you read it aloud?</li>
+            </ul>
+          </div>
+        </div>
+        <p>The notes also link Amy Tabb's <a href="https://amytabb.com/tips/2019/05/09/basic-paper-submission-checklist">basic paper submission checklist</a> for the mechanical side of a submission.</p>
+      </section>
+
+      <p class="page-foot">Based on the course notes "How to Write a Good Paper" of 02242 Program Analysis by Christian Gram Kalhauge, DTU Compute (version downloaded on 16 November 2026), which summarise the talks <i>How to Write a Great Research Paper</i> by Simon Peyton Jones and <i>How To Write Papers So People Can Read Them</i> by Derek Dreyer, and quote George Orwell's six rules from <i>Politics and the English Language</i> (1946). Further reference: Gopen and Swan (1990), <i>The Science of Scientific Writing</i>, for the terms topic and stress position. The numbered rules, the examples marked as invented, the process diagram and the tools are this site's additions. The tools are heuristics that run in your browser; nothing you paste leaves your machine. Unofficial study aid.</p>
+    </div>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/highlight/highlight.min.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/how-to-write-a-paper.js"></script>
+</body>
+</html>

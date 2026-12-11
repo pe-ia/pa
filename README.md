@@ -14,6 +14,7 @@ Every concept is explained in three layers: first **in plain words** (an everyda
 | 6 | [`unbounded-static-analysis.html`](site/unbounded-static-analysis.html) | Unbounded Static Analysis |
 | 8 | [`concolic-execution.html`](site/concolic-execution.html) | Concolic Execution |
 | 9 | [`context-sensitive-analysis.html`](site/context-sensitive-analysis.html) | Context Sensitive Analysis |
+| 11 | [`how-to-write-a-paper.html`](site/how-to-write-a-paper.html) | How to Write a Good Paper |
 | | [`course-guide.html`](site/course-guide.html) | Course guide: schedule, project, technical contributions, writing the paper |
 
 ## Running it
